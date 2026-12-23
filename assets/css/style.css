@@ -471,7 +471,20 @@ section.block {
 .tool h3 a { color: var(--ink); text-decoration: none; }
 .tool h3 a:hover { text-decoration: underline; }
 .tool .kind { margin: 0.1rem 0 0; color: var(--muted); font-size: 0.85rem; }
-.tool > p { margin: 0; color: var(--ink-2); font-size: 0.97rem; }
+.tool > p, .tool-col > p { margin: 0; color: var(--ink-2); font-size: 0.97rem; }
+.tool.wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem clamp(1.5rem, 3vw, 2.5rem);
+}
+.tool-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  min-width: 0;
+}
+.tool-col h4 { margin: 0; font-size: 1.05rem; letter-spacing: -0.01em; line-height: 1.25; }
 .tool .shot {
   border-radius: 4px;
   border: 1px solid var(--line);
@@ -656,7 +669,7 @@ section.block {
 
 @media (max-width: 960px) {
   .hero .wrap { grid-template-columns: 1fr; }
-  .chain { grid-template-columns: 1fr; }
+  .chain, .tool.wide { grid-template-columns: minmax(0, 1fr); }
   .link-arrow { flex-direction: row; padding: 0.6rem 0; }
   .link-arrow svg { width: 2.25rem; height: 14px; transform: rotate(90deg); flex: none; }
   .community { grid-template-columns: 1fr; }

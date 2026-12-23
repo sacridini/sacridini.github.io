@@ -281,53 +281,44 @@ zeit.plot(ndvi, fit=lt)</code></pre>
 
         <div class="chain">
           <h3 class="chain-label">Landscape ecology and conservation planning</h3>
-          <article class="tool">
-            <div class="tool-top">
-              <img src="assets/img/landschaft.svg" alt="" width="36" height="36">
-              <div>
-                <h3><a href="https://github.com/sacridini/landschaft">landschaft</a></h3>
-                <p class="kind">Python library with a C++/OpenMP core</p>
+          <article class="tool wide">
+            <div class="tool-col">
+              <div class="tool-top">
+                <img src="assets/img/terraflux.svg" alt="" width="36" height="36">
+                <div>
+                  <h3><a href="https://github.com/sacridini/terraflux">Terraflux</a></h3>
+                  <p class="kind">Desktop app, command line and Python library</p>
+                </div>
+              </div>
+              <img class="shot" src="assets/img/terraflux-shot.jpg" alt="The Terraflux model builder: a graph of operators above and the resulting forest fragmentation map below" loading="lazy" width="1400" height="875">
+              <p>Landscape ecology, conservation planning and land change simulation in
+                one visual model builder: more than 550 operators and 80 ready-to-run
+                templates, from a laptop to a Slurm cluster.</p>
+              <div class="foot">
+                <a href="https://sacridini.github.io/terraflux/">Website</a>
+                <a href="https://github.com/sacridini/terraflux/releases/latest">Download</a>
               </div>
             </div>
-            <p>The methods of landscape ecology in one package: habitat patterns,
-              fragmentation, landscape metrics, connectivity and prioritization, from a
-              single raster to maps larger than memory.</p>
-            <ul class="facts">
-              <li>Reproduces GuidosToolbox, landscapemetrics, Conefor, Circuitscape, Zonation 5</li>
-              <li>From a few to several hundred times faster</li>
-            </ul>
-            <pre class="code" aria-label="Example"><code><span class="k">import</span> landschaft <span class="k">as</span> ls
+            <div class="tool-col">
+              <h4>The same methods in Python</h4>
+              <p>Habitat patterns, fragmentation, landscape metrics, connectivity and
+                prioritization as functions on NumPy and xarray arrays, with a C++/OpenMP
+                core, from a single raster to maps larger than memory.</p>
+              <ul class="facts">
+                <li>Reproduces GuidosToolbox, landscapemetrics, Conefor, Circuitscape, Zonation 5</li>
+                <li>From a few to several hundred times faster</li>
+                <li>Any model built in the app can be saved as a Python script</li>
+              </ul>
+              <pre class="code" aria-label="Example"><code><span class="k">import</span> terraflux <span class="k">as</span> tf
 
-forest = ls.load_raster(<span class="s">"forest.tif"</span>)
-morph  = ls.mspa(forest, edge_width=<span class="n">2</span>)
-ls.write_raster(morph, <span class="s">"forest_mspa.tif"</span>)
-<span class="k">print</span>(ls.mspa_stats(morph))</code></pre>
-            <div class="foot">
-              <span class="install"><code>pip install landschaft</code><button type="button" data-copy="pip install landschaft">Copy</button></span>
-              <a href="https://sacridini.github.io/landschaft/">Documentation</a>
-            </div>
-          </article>
-
-          <div class="link-arrow" aria-hidden="true">
-            <svg viewBox="0 0 100 14" preserveAspectRatio="none"><path d="M6 7 H94 M88 1 L96 7 L88 13 M12 1 L4 7 L12 13" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
-            <span>tested against each other for the same results</span>
-          </div>
-
-          <article class="tool">
-            <div class="tool-top">
-              <img src="assets/img/terraflux.svg" alt="" width="36" height="36">
-              <div>
-                <h3><a href="https://github.com/sacridini/terraflux">Terraflux</a></h3>
-                <p class="kind">Desktop app and command line, written in Rust</p>
+forest = tf.load_raster(<span class="s">"forest.tif"</span>)
+morph  = tf.mspa(forest, edge_width=<span class="n">2</span>)
+tf.write_raster(morph, <span class="s">"forest_mspa.tif"</span>)
+<span class="k">print</span>(tf.mspa_stats(morph))</code></pre>
+              <div class="foot">
+                <span class="install"><code>pip install terraflux-py</code><button type="button" data-copy="pip install terraflux-py">Copy</button></span>
+                <a href="https://sacridini.github.io/terraflux/python/">Documentation</a>
               </div>
-            </div>
-            <img class="shot" src="assets/img/terraflux-shot.jpg" alt="The Terraflux model builder: a graph of operators above and the resulting forest fragmentation map below" loading="lazy" width="1400" height="875">
-            <p>Landscape ecology, conservation planning and land change simulation in
-              one visual model builder: more than 340 operators and 45 ready-to-run
-              templates, from a laptop to a Slurm cluster.</p>
-            <div class="foot">
-              <a href="https://sacridini.github.io/terraflux/">Website</a>
-              <a href="https://github.com/sacridini/terraflux">Source code</a>
             </div>
           </article>
         </div>
